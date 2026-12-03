@@ -1,7 +1,13 @@
-{pkgsUnstable, ...}: {
+{
+  lib,
+  config,
+  pkgsUnstable,
+  ...
+}: {
   imports = [
     ./binary-cache.nix
     ./syncthing.nix
+    ./upower.nix
     ./udev.nix
     ./qemu.nix
   ];
@@ -36,5 +42,5 @@
     storage = "persistent";
   };
 
-  # services.gnome.gnome-keyring.enable = true;
+  services.gnome.gnome-keyring.enable = lib.mkIf (config.desktop.environment != "kde") true;
 }

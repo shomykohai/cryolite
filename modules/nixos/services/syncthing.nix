@@ -15,12 +15,12 @@
 
   systemd.services.syncthing-init = {
     wantedBy = lib.mkForce (
-      if config.system.desktopEnvironment != "none"
+      if config.desktop.active
       then ["graphical.target"]
       else ["multi-user.target"]
     );
     after = lib.mkForce (
-      ["syncthing.service"] ++ lib.optionals (config.system.desktopEnvironment != "none") ["graphical.target"]
+      ["syncthing.service"] ++ lib.optionals (config.desktop.active) ["graphical.target"]
     );
   };
 }

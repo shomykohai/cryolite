@@ -2,31 +2,15 @@
   lib,
   config,
   ...
-}: {
+}: let
+  basePath = "${config.system.flakePath}/users/shomy/kde/config";
+in {
   imports = [
-    # ./kde-connect.nix
     ./kdePackages.nix
   ];
 
-  # Don't enable QT, otherwise some KDE settings (such as the settings) won't
-  # integrate well with the theme.
-  environment.variables = {
-    QT_STYLE_OVERRIDE = "darkly";
-    QT_QPA_PLATFORMTHEME = "kde";
-  };
-
-  qt = {
-    enable = true;
-    platformTheme = "kde";
-  };
-
-  homix = let
-    basePath = "${config.system.flakePath}/users/shomy/kde/config";
-  in
-    lib.mkIf (config.system.desktopEnvironment == "KDE")
-    {
-      ".config/darklyrc".symlink = "${basePath}/darklyrc";
-      ".config/kdeglobals".symlink = "${basePath}/kdeglobals";
+  config = lib.mkIf (config.desktop.environment == "kde") {
+    homix = {
       ".config/ksmserverrc".symlink = "${basePath}/ksmserverrc";
 
       # Ensure that Alt+Tab works as expected, since it broke lol
@@ -42,7 +26,7 @@
       ".config/kcminputrc" = {
         text = ''
           [Mouse]
-          cursorTheme=WhiteSur-cursors
+          cursorTheme=${config.desktop.theme.cursorTheme}
         '';
         copy = true;
       };
@@ -83,4 +67,5 @@
         copy = true;
       };
     };
+  };
 }

@@ -22,7 +22,7 @@
   # see, you don't need any external modules for that
   inherit (builtins) map;
   inherit (lib.strings) concatStringsSep;
-  inherit (lib) mkMerge forEach mkDefault mkIf mkEnableOption mkOption types;
+  inherit (lib) mkMerge forEach mkIf mkEnableOption mkOption types;
 
   cfg = config.staypls;
 
@@ -43,7 +43,8 @@
         }
       )
       list);
-  mkPersistentSourcePaths = list: concatStringsSep "\n" (forEach list (path: "mkdir -p /persist${path}"));
+  mkPersistentSourcePaths = list:
+    concatStringsSep "\n" (forEach list (path: "mkdir -p /sysroot${path} /sysroot/persist${path}"));
 in {
   options.staypls = {
     enable = mkEnableOption "Enable directory impermanence module";
@@ -53,14 +54,12 @@ in {
     };
   };
   config = mkIf cfg.enable {
-    boot.initrd.systemd.enable = mkDefault true;
-
     fileSystems = mkPersistentBindMounts cfg.dirs;
     boot.initrd.systemd.services.make-source-of-persistent-dirs = {
-      wantedBy = ["initrd-root-device.target"];
-      before = ["sysroot.mount"];
-      requires = ["persist.mount"];
-      after = ["persist.mount"];
+      wantedBy = ["initrd.target"];
+      before = ["initrd-switch-root.target"];
+      requires = ["sysroot-persist.mount"];
+      after = ["sysroot-persist.mount"];
       serviceConfig.Type = "oneshot";
       unitConfig.DefaultDependencies = false;
       script = mkPersistentSourcePaths cfg.dirs;

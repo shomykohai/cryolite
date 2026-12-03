@@ -3,7 +3,7 @@
   config,
   ...
 }:
-lib.mkIf (config.system.desktopEnvironment == "KDE") {
+lib.mkIf (config.desktop.environment == "kde") {
   homix = {
     ".config/kcminputrc" = {
       text = ''

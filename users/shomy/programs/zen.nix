@@ -112,7 +112,7 @@
         };
 
         Preferences = {
-          "widget.use-xdg-desktop-portal.file-picker" = lib.mkIf (config.system.desktopEnvironment == "KDE") 1;
+          "widget.use-xdg-desktop-portal.file-picker" = 1;
 
           "network.http.referer.XOriginPolicy" = 1;
           "network.dns.disablePrefetch" = true;

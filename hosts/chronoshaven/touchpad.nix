@@ -3,9 +3,9 @@
   config,
   ...
 }:
-lib.mkIf (config.system.desktopEnvironment == "KDE") {
+lib.mkIf (config.desktop.environment == "kde") {
   homix = {
-    ".config/kcinputrc" = {
+    ".config/kcminputrc" = {
       text = ''
         [Libinput][1267][5][Elan Touchpad]
         DisableWhileTyping=true

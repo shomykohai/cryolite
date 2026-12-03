@@ -41,6 +41,7 @@
       hyfetch
       openssl
       p7zip
+      unzip
       btop
       tree
       file
@@ -116,10 +117,6 @@ in
       enable = true;
       lfs.enable = true;
     };
-
-    xdg.portal.extraPortals = [
-      pkgs.xdg-desktop-portal-gtk
-    ];
 
     # Combine both lists for systemPackages
     environment.systemPackages = stablePackages ++ unstablePackages;

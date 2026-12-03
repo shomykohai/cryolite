@@ -6,7 +6,7 @@
 }: {
   imports = [
     # Import default configuration first
-    ../../modules/nixos/default-configuration.nix
+    inputs.self.nixosModules.default
     ./hardware-configuration.nix
     ./touchpad.nix
 
@@ -14,7 +14,6 @@
     ./packages.nix
 
     # Users
-    ../../users/shomy
   ];
 
   networking.hostName = "selene";

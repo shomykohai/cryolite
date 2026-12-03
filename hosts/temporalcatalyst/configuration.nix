@@ -8,14 +8,14 @@
 }: {
   imports = [
     # Import default configuration first
-    ../../modules/nixos/default-configuration.nix
+    inputs.self.nixosModules.default
     ./hardware-configuration.nix
 
     # Host specific packages
     ./packages.nix
 
     # Users
-    ../../users/shomy
+    inputs.self.nixosModules.shomy
   ];
 
   networking.hostName = "temporalcatalyst";
@@ -29,7 +29,7 @@
   nix.settings.substituters = ["https://cache.lantian.pub/lantian"];
   nix.settings.trusted-public-keys = ["lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="];
 
-  system.desktopEnvironment = "KDE";
+  desktop.environment = "kde";
   games.genshin-impact.enable = true;
   games.minecraft.enable = true;
 

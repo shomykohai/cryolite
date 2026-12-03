@@ -10,6 +10,9 @@
     ./ssh.nix
 
     ./kde
+    ./kdeconnect.nix
+    ./qt.nix
+    ./theme.nix
   ];
 
   users.users.shomy = {

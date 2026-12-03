@@ -16,11 +16,12 @@
 
     # SBC
     pkgs.sbctl
+    pkgs.scrcpy
   ];
 
   # Up to date packages
   unstablePackages = [
-    pkgsUnstable.ghidra-bin
+    pkgsUnstable.ghidra
   ];
 in {
   environment.systemPackages = stablePackages ++ unstablePackages;

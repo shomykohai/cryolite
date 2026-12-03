@@ -14,16 +14,26 @@
     nixpkgsUnstable,
     ...
   } @ inputs: let
-    mkSystem = hostName: arch: let
-      pkgs = import nixpkgs {
-        system = arch;
-        config.allowUnfree = true;
-      };
+    systems = ["x86_64-linux" "aarch64-linux"];
 
-      pkgsUnstable = import nixpkgsUnstable {
+    forAllSystems = nixpkgs.lib.genAttrs systems;
+
+    pkgsFor = forAllSystems (arch:
+      import nixpkgs {
         system = arch;
         config.allowUnfree = true;
-      };
+      });
+
+    pkgsUnstableFor = forAllSystems (arch:
+      import nixpkgsUnstable {
+        system = arch;
+        config.allowUnfree = true;
+      });
+
+    mkSystem = hostName: arch: let
+      pkgs = pkgsFor.${arch};
+
+      pkgsUnstable = pkgsUnstableFor.${arch};
 
       frostix = inputs.frostix.packages.${arch};
     in
@@ -37,6 +47,15 @@
         ];
       };
   in {
+    formatter = forAllSystems (arch: pkgsFor.${arch}.alejandra);
+
+    nixosModules = {
+      default = ./modules/nixos/default-configuration.nix;
+      desktop = ./modules/nixos/desktop;
+      homix = ./third-party/homix.nix;
+      shomy = ./users/shomy;
+    };
+
     nixosConfigurations = let
       mk = hostName: arch: let
         base = mkSystem hostName arch;
@@ -51,7 +70,7 @@
   };
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgsUnstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     flake-compat = {
@@ -77,12 +96,12 @@
     };
 
     aagl = {
-      url = "github:ezKEa/aagl-gtk-on-nix/release-26.05";
+      url = "github:ezKEa/aagl-gtk-on-nix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     zen-browser = {
-      url = "github:youwen5/zen-browser-flake/458cd16116c362a5e92d5db6bdc3599e4e8b1f4a";
+      url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

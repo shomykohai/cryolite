@@ -2,11 +2,12 @@
   config,
   pkgs,
   lib,
+  inputs,
   ...
 }: {
   imports = [
     # Import default configuration first
-    ../../modules/nixos/default-configuration.nix
+    inputs.self.nixosModules.default
     ./hardware-configuration.nix
     ./touchpad.nix
 
@@ -14,7 +15,7 @@
     ./packages.nix
 
     # Users
-    ../../users/shomy
+    inputs.self.nixosModules.shomy
   ];
 
   networking.hostName = "chronoshaven";
@@ -28,7 +29,7 @@
   # nvidia drivers fail to build with a kernel newer than 6.12
   # so, force it back just for this host (I should get a better unit)
   boot.kernelPackages = lib.mkForce pkgs.linuxPackages_6_12;
-  system.desktopEnvironment = "KDE";
+  desktop.environment = "kde";
   services.qemu.enable = true;
 
   ## TODO: Put in a more secure place

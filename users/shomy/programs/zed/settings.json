@@ -10,7 +10,7 @@
     "rose-pine-theme": true,
     "colored-zed-icons-theme": true,
   },
-  "buffer_font_size": 11,
+  "buffer_font_size": 13,
 
   "telemetry": {
     "diagnostics": false,
