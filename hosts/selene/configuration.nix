@@ -14,6 +14,7 @@
     ./packages.nix
 
     # Users
+    inputs.self.nixosModules.shomy
   ];
 
   networking.hostName = "selene";
