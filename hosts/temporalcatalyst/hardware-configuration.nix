@@ -20,7 +20,12 @@
   boot.initrd.systemd.tpm2.enable = true;
   security.tpm2.enable = true;
   boot.kernelModules = ["kvm-amd" "zenpower"];
-  boot.extraModulePackages = [config.boot.kernelPackages.zenpower];
+  # NixOS/nixpkgs#595822 :DDDDDD
+  boot.extraModulePackages = [
+    (config.boot.kernelPackages.zenpower.overrideAttrs (prev: {
+      patches = (prev.patches or []) ++ [./patches/zenpower-clang-comp.patch];
+    }))
+  ];
   boot.kernelParams = [
     "amdgpu.ppfeaturemask=0xfffd3fff"
     "amdgpu.lockup_timeout=10000"
